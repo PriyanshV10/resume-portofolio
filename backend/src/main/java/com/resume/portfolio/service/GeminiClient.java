@@ -52,7 +52,7 @@ public class GeminiClient {
     public GeminiClient(
             @Value("${gemini.api.key:}") String apiKey,
             @Value("${gemini.api.model:gemini-2.5-flash}") String model,
-            @Value("${gemini.api.fallback-models:gemini-2.5-flash-lite}") String fallbackModels,
+            @Value("${gemini.api.fallback-models:gemini-3.5-flash-lite}") String fallbackModels,
             @Value("${gemini.api.base-url:https://generativelanguage.googleapis.com/v1beta}") String baseUrl) {
         this(buildDefaultRestClient(baseUrl), apiKey, model, fallbackModels);
     }
@@ -83,7 +83,8 @@ public class GeminiClient {
 
         for (int i = 0; i < modelChain.size(); i++) {
             String targetModel = modelChain.get(i);
-            int maxAttempts = (i == 0) ? 2 : 1;
+            boolean isFallback = i > 0;
+            int maxAttempts = isFallback ? 1 : 2;
 
             for (int attempt = 1; attempt <= maxAttempts; attempt++) {
                 try {
@@ -95,6 +96,14 @@ public class GeminiClient {
                     if (attempt < maxAttempts) {
                         sleepBeforeRetry();
                     }
+                } catch (ParsingFailedException ex) {
+                    // If a fallback model is unavailable (e.g. 404), keep trying remaining fallbacks
+                    if (isFallback && i < modelChain.size() - 1) {
+                        log.warn("Fallback model '{}' failed, trying next fallback: {}", targetModel, ex.getMessage());
+                        lastTransientFailure = ex;
+                        break;
+                    }
+                    throw ex;
                 }
             }
         }

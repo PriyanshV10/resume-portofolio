@@ -1,0 +1,103 @@
+{
+  "name": "Alex Sharma",
+  "headline": "Full Stack Software Engineer",
+  "about": "I build fast, accessible web applications and resilient backend services with React, Java, and cloud-native tooling. Passionate about clean architecture, developer experience, and turning complex workflows into intuitive products.",
+  "email": "alex.sharma@example.dev",
+  "phone": "+91 98765 43210",
+  "location": "Bengaluru, India",
+  "links": {
+    "linkedin": "https://linkedin.com/in/alex-sharma-dev",
+    "github": "https://github.com/alexsharma",
+    "website": "https://alexsharma.dev",
+    "other": []
+  },
+  "education": [
+    {
+      "institution": "National Institute of Technology, Karnataka",
+      "degree": "B.Tech",
+      "field": "Computer Science & Engineering",
+      "startYear": "2020",
+      "endYear": "2024",
+      "grade": "9.14 CGPA"
+    }
+  ],
+  "experience": [
+    {
+      "company": "FinPulse Technologies",
+      "role": "Software Engineer",
+      "startDate": "Jul 2024",
+      "endDate": "Present",
+      "location": "Bengaluru, India",
+      "bullets": [
+        "Architected an event-driven settlement reconciliation service in Java 21 and Spring Boot handling 120K+ daily transactions.",
+        "Cut merchant dashboard p95 load time by 42% using React code-splitting, query caching, and virtualized tables.",
+        "Introduced contract tests and automated OpenAPI validation across 6 microservices."
+      ]
+    },
+    {
+      "company": "CloudScale Labs",
+      "role": "Software Engineering Intern",
+      "startDate": "May 2023",
+      "endDate": "Jul 2023",
+      "location": "Remote",
+      "bullets": [
+        "Built a real-time deployment log viewer with WebSockets, React, and Tailwind CSS used by 40+ internal engineers.",
+        "Optimized PostgreSQL slow queries with composite indexes, reducing p99 API latency from 680ms to 95ms."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["Java 21", "JavaScript (ES2024)", "TypeScript", "Python", "SQL"]
+    },
+    {
+      "category": "Frontend",
+      "items": ["React", "Tailwind CSS", "Vite", "HTML5 & CSS3", "Accessibility (WCAG)"]
+    },
+    {
+      "category": "Backend & Databases",
+      "items": ["Spring Boot", "REST APIs", "PostgreSQL", "Redis", "Apache Kafka"]
+    },
+    {
+      "category": "Tools & Cloud",
+      "items": ["Docker", "Git & GitHub Actions", "AWS (EC2, S3)", "Linux"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Analytics Dashboard",
+      "description": "Real-time product telemetry and funnel analytics platform supporting custom cohort queries and CSV exports.",
+      "techStack": ["React", "TypeScript", "Spring Boot", "PostgreSQL"],
+      "link": "https://github.com/alexsharma/analytics-dashboard"
+    },
+    {
+      "name": "Career Platform",
+      "description": "Campus placement portal matching students with curated roles, automated resume parsing, and interview scheduling.",
+      "techStack": ["React", "Tailwind CSS", "Node.js", "MongoDB"],
+      "link": "https://github.com/alexsharma/career-platform"
+    },
+    {
+      "name": "Distributed Rate Limiter",
+      "description": "Token-bucket rate limiting library backed by Redis Lua scripts with sub-millisecond overhead.",
+      "techStack": ["Java 21", "Redis", "JUnit 5"],
+      "link": "https://github.com/alexsharma/rate-limiter"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "AWS Certified Developer – Associate",
+      "issuer": "Amazon Web Services",
+      "year": "2024"
+    },
+    {
+      "title": "Oracle Certified Professional: Java SE 21 Developer",
+      "issuer": "Oracle",
+      "year": "2024"
+    }
+  ],
+  "achievements": [
+    "Winner, Smart India Hackathon (FinTech Track) among 300+ participating teams (2023).",
+    "Ranked in top 1.5% out of 25,000+ participants in LeetCode Weekly Contest 398."
+  ]
+}
