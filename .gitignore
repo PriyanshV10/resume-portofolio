@@ -1,0 +1,6 @@
+SPEC.md
+STEPS.md
+.env
+.env.local
+.env.*.local
+application.properties
