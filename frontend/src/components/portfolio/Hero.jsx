@@ -9,10 +9,10 @@ export default function Hero({ profile }) {
   const websiteUrl = safeExternalUrl(profile.links?.website);
   const showContactBtn = hasContactSection(profile);
 
-  const latestExperience = profile.experience?.[0];
-  const latestEducation = profile.education?.[0];
-  const topSkills = (profile.skills || [])
-    .flatMap((group) => group.items || [])
+  const latestExperience = Array.isArray(profile?.experience) ? profile.experience[0] : null;
+  const latestEducation = Array.isArray(profile?.education) ? profile.education[0] : null;
+  const topSkills = (Array.isArray(profile?.skills) ? profile.skills : [])
+    .flatMap((group) => (Array.isArray(group?.items) ? group.items : []))
     .filter(hasText)
     .slice(0, 4);
 

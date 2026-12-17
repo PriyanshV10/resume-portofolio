@@ -1,6 +1,7 @@
 package com.resume.portfolio.service;
 
 import com.resume.portfolio.exception.ParsingFailedException;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,6 +13,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 
+import java.net.SocketTimeoutException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -65,6 +67,13 @@ public class GeminiClient {
         this.restClient = restClient;
         this.apiKey = apiKey == null ? "" : apiKey.trim();
         this.modelChain = buildModelChain(model, fallbackModels);
+    }
+
+    @PostConstruct
+    void logMissingApiKeyOnStartup() {
+        if (apiKey.isBlank()) {
+            log.warn("GEMINI_API_KEY is not set. POST /api/resume will fail with LLM_CONFIG_ERROR until configured.");
+        }
     }
 
     /**
@@ -130,7 +139,8 @@ public class GeminiClient {
                     targetModel, status, ex.getResponseBodyAsString());
 
             if (TRANSIENT_STATUS_CODES.contains(status)) {
-                throw new TransientGeminiException(status, ex);
+                String code = status == 429 ? "LLM_RATE_LIMITED" : "LLM_UNAVAILABLE";
+                throw new TransientGeminiException(status, code, ex);
             }
             throw new ParsingFailedException(
                     "LLM service failed with status " + status + ".",
@@ -138,13 +148,27 @@ public class GeminiClient {
                     ex
             );
         } catch (RestClientException ex) {
-            log.error("Failed to call Gemini API on model '{}': {}", targetModel, ex.getMessage());
-            throw new ParsingFailedException(
-                    "Unable to reach the LLM service.",
-                    "LLM_UNAVAILABLE",
+            boolean timedOut = isTimeout(ex);
+            log.error("Failed to call Gemini API on model '{}' (timeout={}): {}",
+                    targetModel, timedOut, ex.getMessage());
+            throw new TransientGeminiException(
+                    0,
+                    timedOut ? "LLM_TIMEOUT" : "LLM_UNAVAILABLE",
                     ex
             );
         }
+    }
+
+    private boolean isTimeout(Throwable throwable) {
+        Throwable current = throwable;
+        while (current != null) {
+            if (current instanceof SocketTimeoutException
+                    || (current.getMessage() != null && current.getMessage().toLowerCase().contains("timed out"))) {
+                return true;
+            }
+            current = current.getCause();
+        }
+        return false;
     }
 
     private static List<String> buildModelChain(String primaryModel, String fallbackModels) {
@@ -173,17 +197,35 @@ public class GeminiClient {
 
     private static final class TransientGeminiException extends RuntimeException {
         private final int statusCode;
+        private final String errorCode;
 
-        private TransientGeminiException(int statusCode, Throwable cause) {
+        private TransientGeminiException(int statusCode, String errorCode, Throwable cause) {
             super(cause);
             this.statusCode = statusCode;
+            this.errorCode = errorCode;
         }
 
         private ParsingFailedException toParsingFailedException() {
-            String message = statusCode == 503 || statusCode == 429
-                    ? "The AI service is temporarily experiencing high demand (HTTP " + statusCode + "). Please try again shortly."
-                    : "LLM service failed with status " + statusCode + ".";
-            return new ParsingFailedException(message, "LLM_API_ERROR", getCause());
+            if ("LLM_TIMEOUT".equals(errorCode)) {
+                return new ParsingFailedException(
+                        "The AI service timed out while processing your resume. Please try again.",
+                        errorCode,
+                        getCause()
+                );
+            }
+            if (statusCode == 0) {
+                return new ParsingFailedException(
+                        "Unable to reach the AI service. Please try again shortly.",
+                        errorCode,
+                        getCause()
+                );
+            }
+            String message = statusCode == 429
+                    ? "The AI service is rate-limiting requests right now (HTTP 429). Please wait a moment and try again."
+                    : statusCode == 503
+                            ? "The AI service is temporarily experiencing high demand (HTTP 503). Please try again shortly."
+                            : "LLM service failed with status " + statusCode + ".";
+            return new ParsingFailedException(message, errorCode, getCause());
         }
     }
 

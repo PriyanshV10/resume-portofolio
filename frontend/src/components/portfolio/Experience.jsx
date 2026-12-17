@@ -57,10 +57,10 @@ export default function Experience({ experience }) {
                 )}
               </div>
 
-              {item.bullets?.length > 0 && (
+              {Array.isArray(item?.bullets) && item.bullets.filter(hasText).length > 0 && (
                 <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {item.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx} className="flex gap-2.5">
+                  {item.bullets.filter(hasText).map((bullet, bIdx) => (
+                    <li key={bIdx} className="flex gap-2.5 [overflow-wrap:anywhere]">
                       <span
                         aria-hidden="true"
                         className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500/70 dark:bg-indigo-400/80"

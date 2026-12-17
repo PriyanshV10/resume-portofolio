@@ -39,22 +39,22 @@ export default function Projects({ projects }) {
                   )}
                 </div>
 
-                {hasText(project.name) && (
-                  <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">
+                {hasText(project?.name) && (
+                  <h3 className="mt-4 text-base font-bold text-slate-900 [overflow-wrap:anywhere] dark:text-white">
                     {project.name}
                   </h3>
                 )}
 
-                {hasText(project.description) && (
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {hasText(project?.description) && (
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300">
                     {project.description}
                   </p>
                 )}
               </div>
 
-              {project.techStack?.length > 0 && (
+              {Array.isArray(project?.techStack) && project.techStack.filter(hasText).length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-1.5 pt-2">
-                  {project.techStack.map((tech, tIdx) => (
+                  {project.techStack.filter(hasText).map((tech, tIdx) => (
                     <span
                       key={tIdx}
                       className="rounded-md bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300"

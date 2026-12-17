@@ -1,0 +1,68 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1821 >>
+stream
+BT
+/F1 11 Tf
+50 750 Td
+14 TL
+(ALEX SHARMA) Tj T*
+(Full Stack Software Engineer | Bengaluru, India) Tj T*
+(Email: alex.sharma@example.dev | Phone: +91 98765 43210) Tj T*
+(GitHub: https://github.com/alexsharma | LinkedIn: https://linkedin.com/in/alex-sharma-dev) Tj T*
+(Website: https://alexsharma.dev) Tj T*
+T*
+(ABOUT) Tj T*
+(Full stack engineer building fast, accessible React frontends and resilient Java 21 / Spring Boot APIs.) Tj T*
+T*
+(EXPERIENCE) Tj T*
+(Software Engineer - FinPulse Technologies | Jul 2024 - Present | Bengaluru, India) Tj T*
+(- Architected a settlement reconciliation service in Java 21 and Spring Boot handling 120K+ daily events.) Tj T*
+(- Reduced merchant dashboard p95 load time by 42% using React code-splitting and query caching.) Tj T*
+(Software Engineering Intern - CloudScale Labs | May 2023 - Jul 2023 | Remote) Tj T*
+(- Built a real-time deployment log viewer with React, Tailwind CSS, and WebSockets for 40+ engineers.) Tj T*
+T*
+(EDUCATION) Tj T*
+(B.Tech in Computer Science & Engineering - NIT Karnataka \(2020 - 2024\) | CGPA: 9.14) Tj T*
+T*
+(SKILLS) Tj T*
+(Languages: Java 21, JavaScript, TypeScript, Python, SQL) Tj T*
+(Frameworks & Tools: React, Tailwind CSS, Spring Boot, PostgreSQL, Redis, Docker, AWS) Tj T*
+T*
+(PROJECTS) Tj T*
+(Analytics Dashboard \(https://github.com/alexsharma/analytics-dashboard\)) Tj T*
+(- Real-time product telemetry platform built with React, TypeScript, Spring Boot, and PostgreSQL.) Tj T*
+(Career Platform \(https://github.com/alexsharma/career-platform\)) Tj T*
+(- Campus placement portal built with React, Tailwind CSS, Node.js, and MongoDB.) Tj T*
+T*
+(CERTIFICATIONS & ACHIEVEMENTS) Tj T*
+(- AWS Certified Developer - Associate \(Amazon Web Services, 2024\)) Tj T*
+(- Winner, Smart India Hackathon FinTech Track among 300+ teams \(2023\)) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002113 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2183
+%%EOF

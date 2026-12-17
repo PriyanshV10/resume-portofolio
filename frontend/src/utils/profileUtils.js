@@ -52,11 +52,25 @@ export function getAvailableSections(profile) {
   const sections = [];
 
   if (hasText(profile.about)) sections.push({ id: 'about', label: 'About' });
-  if (profile.experience?.length > 0) sections.push({ id: 'experience', label: 'Experience' });
-  if (profile.projects?.length > 0) sections.push({ id: 'projects', label: 'Projects' });
-  if (profile.skills?.length > 0) sections.push({ id: 'skills', label: 'Skills' });
-  if (profile.education?.length > 0) sections.push({ id: 'education', label: 'Education' });
-  if (profile.certifications?.length > 0 || profile.achievements?.length > 0) {
+  if (Array.isArray(profile.experience) && profile.experience.length > 0) {
+    sections.push({ id: 'experience', label: 'Experience' });
+  }
+  if (Array.isArray(profile.projects) && profile.projects.length > 0) {
+    sections.push({ id: 'projects', label: 'Projects' });
+  }
+  if (
+    Array.isArray(profile.skills) &&
+    profile.skills.some((group) => Array.isArray(group?.items) && group.items.some(hasText))
+  ) {
+    sections.push({ id: 'skills', label: 'Skills' });
+  }
+  if (Array.isArray(profile.education) && profile.education.length > 0) {
+    sections.push({ id: 'education', label: 'Education' });
+  }
+  if (
+    (Array.isArray(profile.certifications) && profile.certifications.length > 0) ||
+    (Array.isArray(profile.achievements) && profile.achievements.some(hasText))
+  ) {
     sections.push({ id: 'credentials', label: 'Achievements' });
   }
   if (hasContactSection(profile)) sections.push({ id: 'contact', label: 'Contact' });

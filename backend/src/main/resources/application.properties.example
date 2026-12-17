@@ -1,0 +1,12 @@
+spring.application.name=backend
+
+# Enforce 5 MB max upload limit; allow Tomcat to swallow slightly larger payloads so 413 JSON renders cleanly
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=6MB
+server.tomcat.max-swallow-size=10MB
+
+# Gemini LLM API configuration (supplied via environment variables)
+gemini.api.key=${GEMINI_API_KEY:}
+gemini.api.model=${GEMINI_MODEL:gemini-2.5-flash}
+gemini.api.fallback-models=${GEMINI_FALLBACK_MODELS:gemini-3.5-flash-lite}
+gemini.api.base-url=${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}

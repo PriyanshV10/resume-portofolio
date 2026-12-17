@@ -6,6 +6,8 @@ import com.resume.portfolio.exception.ScannedPdfException;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
+import org.apache.pdfbox.pdmodel.encryption.AccessPermission;
+import org.apache.pdfbox.pdmodel.encryption.StandardProtectionPolicy;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
 import org.junit.jupiter.api.Test;
@@ -96,6 +98,39 @@ class PdfTextServiceTest {
     }
 
     @Test
+    void rejectsNullFile() {
+        InvalidFileException ex = assertThrows(InvalidFileException.class, () -> pdfTextService.extractText(null));
+        assertEquals("MISSING_FILE", ex.getCode());
+    }
+
+    @Test
+    void rejectsPasswordProtectedPdf() throws IOException {
+        byte[] encryptedBytes = createEncryptedPdf("Secret resume text ".repeat(15));
+        MockMultipartFile file = new MockMultipartFile(
+                "file",
+                "locked.pdf",
+                "application/pdf",
+                encryptedBytes
+        );
+
+        InvalidFileException ex = assertThrows(InvalidFileException.class, () -> pdfTextService.extractText(file));
+        assertEquals("ENCRYPTED_PDF", ex.getCode());
+    }
+
+    @Test
+    void rejectsCorruptPdf() {
+        MockMultipartFile corrupt = new MockMultipartFile(
+                "file",
+                "corrupt.pdf",
+                "application/pdf",
+                "%PDF-1.7\ngarbage-corrupted-body".getBytes(StandardCharsets.UTF_8)
+        );
+
+        InvalidFileException ex = assertThrows(InvalidFileException.class, () -> pdfTextService.extractText(corrupt));
+        assertEquals("CORRUPT_PDF", ex.getCode());
+    }
+
+    @Test
     void throwsScannedPdfExceptionWhenExtractedTextUnder200Chars() throws IOException {
         byte[] shortPdf = createPdfWithText("Too short");
 
@@ -123,6 +158,26 @@ class PdfTextServiceTest {
                 content.showText(text);
                 content.endText();
             }
+            document.save(out);
+            return out.toByteArray();
+        }
+    }
+
+    private byte[] createEncryptedPdf(String text) throws IOException {
+        try (PDDocument document = new PDDocument();
+             ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            PDPage page = new PDPage();
+            document.addPage(page);
+            try (PDPageContentStream content = new PDPageContentStream(document, page)) {
+                content.beginText();
+                content.setFont(new PDType1Font(Standard14Fonts.FontName.HELVETICA), 11);
+                content.newLineAtOffset(50, 700);
+                content.showText(text);
+                content.endText();
+            }
+            AccessPermission ap = new AccessPermission();
+            StandardProtectionPolicy policy = new StandardProtectionPolicy("owner123", "user123", ap);
+            document.protect(policy);
             document.save(out);
             return out.toByteArray();
         }

@@ -11,6 +11,7 @@ import Navbar from '../components/portfolio/Navbar';
 import Projects from '../components/portfolio/Projects';
 import Skills from '../components/portfolio/Skills';
 import sampleProfile from '../mock/sample.json';
+import { buildPortfolioHtml } from '../utils/buildPortfolioHtml';
 import { getAvailableSections, hasText } from '../utils/profileUtils';
 
 export default function PortfolioPage({ profile }) {
@@ -51,12 +52,26 @@ export default function PortfolioPage({ profile }) {
   const sections = getAvailableSections(activeProfile);
 
   const handleDownloadClick = () => {
+    const html = buildPortfolioHtml(activeProfile, {
+      initialTheme: isDark ? 'dark' : 'light',
+    });
+    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'portfolio.html';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+
     setDownloadNotice(true);
     setTimeout(() => setDownloadNotice(false), 3000);
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
       {/* Preview utility bar */}
       <div className="border-b border-slate-200 bg-slate-100/90 px-4 py-2 text-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2">
@@ -70,8 +85,8 @@ export default function PortfolioPage({ profile }) {
               </span>
             )}
             {downloadNotice && (
-              <span className="text-indigo-600 dark:text-indigo-400">
-                Static HTML download will be enabled in the next step.
+              <span className="font-medium text-indigo-600 dark:text-indigo-400">
+                Downloaded portfolio.html
               </span>
             )}
           </div>
